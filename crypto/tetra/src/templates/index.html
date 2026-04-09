@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head>
+    <title>Tetra Tortoise</title>
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='apple-touch-icon.png') }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='favicon-32x32.png') }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='favicon-16x16.png') }}">
+    <link rel="manifest" href="/site.webmanifest">
+</head>
+<body>
+    <h2>Submit Your Possible Collision</h2>
+    <form method="POST">
+        Entry 1: <input name="entry1"><br><br>
+        Entry 2: <input name="entry2"><br><br>
+        <label>
+            <input type="checkbox" name="is_hex"> Hex input
+        </label><br><br>
+        <input type="submit" value="Submit">
+    </form>
+
+    {% if result %}
+        <p><strong>{{ result }}</strong></p>
+    {% endif %}
+</body>
+</html>

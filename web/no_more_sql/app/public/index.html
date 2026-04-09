@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="style.css" rel="stylesheet" type="text/css">
+    <title>Notes</title>
+</head>
+<body>
+    <div class="box">
+        <h1>Welcome <span id="username"></span>!</h1>
+        <h2>Here are all of your notes:</h2>
+        <div id="notes-list" class="notes">
+        </div>
+        <button onclick="logout()">Logout</button>
+    </div>
+    <script src="api.js"></script>
+    <script>
+        const username = document.getElementById('username');
+        const notesList = document.getElementById('notes-list');
+
+        getSelf().then(self => {
+            username.textContent = self.username;
+        });
+
+        getNotes().then(notes => {
+            notes.forEach(note => {
+                const p = document.createElement('p');
+                p.textContent = note.text;
+                notesList.appendChild(p);
+            });
+        });
+    </script>
+</body>
+</html>
